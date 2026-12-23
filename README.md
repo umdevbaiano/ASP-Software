@@ -1,105 +1,104 @@
-# 🧠 ASP (Maia) - Assistente Pessoal com Agente de IA
+# ASP (Maia): assistente pessoal com agente de IA
 
-Bem-vindo ao repositório do **ASP**! 👋
+Comecei com uma pergunta: e se um assistente, além de conversar, fizesse coisas de verdade no meu computador e na nuvem?
 
-Este projeto nasceu de uma pergunta simples: **"E se eu pudesse criar um assistente que não apenas conversasse comigo, mas que realmente *fizesse* coisas no meu computador e na nuvem?"**
+Daí saiu a Maia, uma aplicação full stack que junta o Google Gemini com a execução de scripts Python. Usando function calling, ela mexe na minha agenda, pesquisa dados em tempo real e organiza meus arquivos locais.
 
-O resultado é a **Maia**, uma aplicação Full-Stack que une a inteligência do Google Gemini com a capacidade de execução de scripts Python. Não é apenas um chatbot; é um **Agente de IA** capaz de gerenciar minha agenda, pesquisar dados em tempo real e até organizar meus arquivos locais.
+## O que ela faz
 
-## 🚀 O que a Maia faz de verdade?
+Ela executa comandos de shell e gerencia arquivos locais, com filtros de segurança.
 
-Eu queria fugir do básico "Olá Mundo" de IA. Por isso, implementei funcionalidades reais usando *Function Calling*:
+Cuida da agenda pelo Google Calendar, com OAuth 2.0. Eu digo "marca uma reunião amanhã às 14h" e ela agenda, entendendo datas relativas como "próxima quinta-feira".
 
-* **Ela tem "mãos" no meu SO:** A Maia pode executar comandos de shell (com filtros de segurança, claro) e gerenciar arquivos locais.
-* **Ela gerencia meu tempo:** Integrei com a API do **Google Calendar** (via OAuth 2.0). Posso dizer *"Agende uma reunião com o Samuel amanhã às 14h"* e ela lida com tudo, inclusive detectando datas relativas como "próxima quinta-feira".
-* **Ela vê o mundo:** Diferente de modelos que param no tempo, a Maia usa a **Google Custom Search API** para buscar notícias, cotações e dados em tempo real.
-* **Ela tem memória:** Implementei um sistema CRUD local em JSON para que ela possa guardar notas, listas e lembretes que persistem entre sessões.
+Para não ficar presa à data de treino do modelo, busca notícias, cotações e outros dados atuais pela Google Custom Search API.
 
-## 🛠️ Por baixo do capô (Tech Stack)
+E guarda notas, listas e lembretes num CRUD local em JSON, que continua lá de uma sessão para outra.
 
-Este projeto foi um excelente desafio para estruturar uma aplicação moderna e desacoplada:
+## Stack
 
-* **Backend (O Cérebro):** Python com **FastAPI**. Escolhi o FastAPI pela velocidade e pela facilidade em criar endpoints assíncronos. A arquitetura é modular, separando a lógica do agente, autenticação e ferramentas.
-* **Frontend (O Rosto):** **Next.js** com TypeScript. Queria algo rápido e reativo.
-* **Design:** Usei **Tailwind CSS** para um visual "Dark Mode" limpo e integrei **Three.js (@react-three/fiber)** para dar um toque futurista com elementos 3D no fundo.
-* **IA:** Google Generative AI SDK (Gemini 1.5 Flash).
+| Parte | O que usei |
+|---|---|
+| Backend | Python com FastAPI, que escolhi pela velocidade e pelos endpoints assíncronos. O código separa a lógica do agente, a autenticação e as ferramentas. |
+| Frontend | Next.js com TypeScript |
+| Visual | Tailwind CSS em modo escuro e Three.js (@react-three/fiber) com elementos 3D no fundo |
+| IA | Google Generative AI SDK, com o modelo Gemini Flash (`gemini-flash-latest`) |
 
-## 📦 Como rodar o projeto
+## Como rodar
 
-Se você quiser testar a Maia (ou usar o código como base para o seu próprio Jarvis), aqui está o caminho das pedras:
+Se quiser testar a Maia ou usar o código como base para o seu próprio assistente, o caminho é este.
 
-### 1. Clone e Prepare o Backend
+### 1. Clone e instale o backend
 
 ```bash
-git clone https://github.com/seu-usuario/ASP-Software.git
+git clone https://github.com/umdevbaiano/ASP-Software.git
 cd ASP-Software
 pip install -r requirements.txt
 ```
 
-### 2. Configure as Chaves (A parte chata, mas necessária)
+### 2. Configure as chaves
 
-Você vai precisar de algumas chaves do Google Cloud. Crie um arquivo `.env` na raiz (usei o `.env.example` como modelo) e preencha:
+Você vai precisar de chaves do Google Cloud. Crie um arquivo `.env` na raiz com estas variáveis:
 
-* `GEMINI_API_KEY`: Para o cérebro.
-* `Google Search_API_KEY`: Para ela poder pesquisar na web.
-* `Google Search_ENGINE_ID`: O ID do seu mecanismo de busca personalizado.
+- `GEMINI_API_KEY`, para o modelo;
+- `GOOGLE_SEARCH_API_KEY`, para as buscas na web;
+- `GOOGLE_SEARCH_ENGINE_ID`, o ID do seu mecanismo de busca personalizado;
+- `JWT_SECRET_KEY`, usada na autenticação.
 
-*Nota: Para o calendário funcionar, você precisará do arquivo `credentials.json` do Google Cloud (OAuth Desktop App) na pasta `/data`.*
+Para o calendário funcionar, coloque na pasta `data/` o `credentials.json` do seu próprio projeto no Google Cloud (OAuth, tipo app Desktop).
 
-### 3. Rode a Mágica
+### 3. Suba os dois lados
 
-**Backend:**
+Backend:
+
 ```bash
 python maia.py
 ```
-*O servidor iniciará em `http://127.0.0.1:8000`.*
 
-**Frontend:**
+O servidor sobe em `http://127.0.0.1:8000`.
+
+Frontend:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-*Acesse `http://localhost:3000` no seu navegador.*
 
-## 📂 Estrutura do Projeto
+Depois é só abrir `http://localhost:3000` no navegador.
+
+## Estrutura do projeto
 
 ```
 /
-├── .env                  # Segredos (NÃO COMMITAR)
-├── maia.py               # Lançador do Backend
-├── requirements.txt      # Dependências Python
-├── data/                 # Persistência (JSONs e Tokens)
-├── src/                  # Código Fonte do Backend
-│   ├── api.py            # Servidor FastAPI
-│   ├── core_agent.py     # Lógica da I.A. (Cérebro)
-│   └── tools/            # Ferramentas (Calendar, System, Web, Persistence)
-└── frontend/             # Projeto Next.js
-    ├── src/app/page.tsx  # Interface de Chat
+├── .env                  # segredos (crie localmente, não versione)
+├── maia.py               # inicia o backend
+├── requirements.txt      # dependências Python
+├── data/                 # persistência (JSONs e tokens)
+├── src/                  # código do backend
+│   ├── api.py            # servidor FastAPI
+│   ├── core_agent.py     # lógica do agente
+│   └── tools/            # ferramentas (Calendar, System, Web, Persistence)
+└── frontend/             # projeto Next.js
+    ├── src/app/page.tsx  # interface de chat
     └── ...
 ```
 
-## 🚧 Próximos Passos
+## Próximos passos
 
-Este projeto está em evolução constante. Algumas ideias que estou explorando:
+O projeto continua mudando. Algumas ideias que estou explorando:
 
-- [ ] Implementar um banco de dados real (PostgreSQL) no lugar do JSON.
-- [ ] Adicionar login com reconhecimento facial (Biometria).
-- [ ] Transformar o módulo de notas em um Habit Tracker completo.
+- [ ] Trocar o JSON por um banco de dados de verdade (PostgreSQL).
+- [ ] Login com reconhecimento facial.
+- [ ] Transformar o módulo de notas num habit tracker completo.
 
----
+## Antes de usar
 
-## ⚠️ Notas Importantes
+Na primeira vez que você pedir um agendamento, o terminal do backend mostra um link de autorização. Abra o link, autorize e cole o código de volta no terminal.
 
-  * **Primeiro Uso do Calendário:** Na primeira vez que você pedir para a Maia agendar algo, o terminal do Backend irá gerar um link de autenticação. Você deve clicar no link, autorizar e colar o código de volta no terminal.
-  * **Comandos de Sistema:** A Maia tem permissão para executar comandos no seu computador. Embora haja filtros de segurança, use com responsabilidade.
+A Maia tem permissão para executar comandos no seu computador. Existem filtros de segurança, mas use com cuidado.
 
------
+## Licença
 
-## 📄 Licença
+MIT, veja o arquivo [LICENSE](LICENSE). Fique à vontade para contribuir ou usar como base para o seu próprio assistente.
 
-Este projeto está sob a licença MIT. Sinta-se livre para contribuir ou utilizar como base para seus próprios assistentes.
-
------
-
-**Feito com ☕ e Python por Samuel Miranda.**
+Samuel Miranda
